@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Routine: Level Up! 🌈</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    /* ФОН И РАДУЖНЫЙ КУРСОР-СТРЕЛОЧКА */
+    body { 
+        font-family: 'Fredoka', 'Comic Sans MS', sans-serif; 
+        margin: 0; 
+        padding: 20px; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        min-height: 100vh;
+        background-image: url('https://i.pinimg.com/originals/71/8e/ad/718ead97c3112cb1bf1d9381ee097deb.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        overflow-x: hidden;
+        cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjAwMDAiLz48c3RvcCBvZmZzZXQ9IjIwJSIgc3RvcC1jb2xvcj0iI2ZmN2YwMCIvPjxzdG9wIG9mZnNldD0iNDAlIiBzdG9wLWNvbG9yPSIjZmZmZjAwIi8+PHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiMwMGZmMDAiLz48c3RvcCBvZmZzZXQ9IjgwJSIgc3RvcC1jb2xvcj0iIzAwYmZmZiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzhiMDBmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwb2x5Z29uIHBvaW50cz0iMiwyIDIsMjQgNywxOCAxMiwyOCAxNiwyNiAxMSwxNiAxOCwxNiIgZmlsbD0idXJsKCNnKSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+') 2 2, auto;
+    }
+
+    h1 { 
+        color: #fff; 
+        text-align: center; 
+        font-size: 52px;
+        text-shadow: 2px 2px 0px #ff66b2, 4px 4px 0px #3498db;
+        margin-top: 10px;
+        letter-spacing: 2px;
+        background: rgba(0, 0, 0, 0.4);
+        padding: 10px 30px;
+        border-radius: 30px;
+        backdrop-filter: blur(5px);
+    }
+
+    .level-selector { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 25px; max-width: 900px; }
+
+    /* 3D-СТИЛЬ ДЛЯ КНОПОК ВЫБОРА УРОВНЕЙ */
+    .lvl-btn { 
+        background: linear-gradient(135deg, #3498db, #9b59b6);
+        color: white; 
+        border: 2px solid white; 
+        padding: 12px 20px; 
+        border-radius: 50px; 
+        cursor: pointer; 
+        font-size: 18px; 
+        font-family: inherit;
+        font-weight: 600;
+        transition: all 0.2s; 
+        box-shadow: 
+            0 8px 15px rgba(0, 0, 0, 0.3), 
+            inset 0 4px 5px rgba(255, 255, 255, 0.7), 
+            inset 0 -6px 8px rgba(0, 0, 0, 0.2); 
+        text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+    }
+    .lvl-btn:hover { transform: scale(1.1); box-shadow: 0 10px 20px rgba(0,0,0,0.4), inset 0 4px 5px rgba(255, 255, 255, 0.7), inset 0 -6px 8px rgba(0, 0, 0, 0.2); }
+    .lvl-btn:active { transform: scale(0.95); box-shadow: inset 0 0px 0px rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.1); }
+    .lvl-btn.active { 
+        background: linear-gradient(135deg, #e74c3c, #f39c12); 
+        animation: pulseLevel 1.5s infinite;
+        border-color: #ffcc00;
+    }
+    @keyframes pulseLevel { 0% { box-shadow: 0 0 10px #ffcc00; } 50% { box-shadow: 0 0 25px #ffcc00; } 100% { box-shadow: 0 0 10px #ffcc00; } }
+
+    .rainbow-border-wrapper {
+        background: linear-gradient(45deg, #ff007f, #ff7f00, #ffff00, #00ff00, #0080ff, #8b00ff);
+        background-size: 300% 300%;
+        animation: rainbowFrame 4s linear infinite;
+        padding: 5px; 
+        border-radius: 35px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        width: 100%;
+        max-width: 650px;
+        position: relative;
+    }
+
+    @keyframes rainbowFrame { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    .game-container { 
+        background: linear-gradient(135deg, #fff0f5, #e6e6fa, #f0f8ff, #f5fffa, #ffffe0, #fffacd); 
+        border-radius: 30px; 
+        padding: 40px; 
+        width: 100%; 
+        box-sizing: border-box;
+        text-align: center; 
+        min-height: 400px; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center;
+    }
+
+    .question-title { font-size: 26px; color: #fff; background: rgba(0,0,0,0.3); padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 25px; font-weight: 500;}
+    
+    .main-text { 
+        font-size: 46px; 
+        font-weight: 700; 
+        margin-bottom: 25px; 
+        color: #4a148c; 
+        text-shadow: 2px 2px 0px rgba(255,255,255,0.8); 
+    }
+
+    .emoji-large { font-size: 100px; margin-bottom: 15px; display: inline-block;}
+    
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 25px; }
+
+    /* 3D-СТИЛЬ ДЛЯ ВАРИАНТОВ ОТВЕТОВ */
+    .option-btn { 
+        background: linear-gradient(180deg, #ffffff, #f0f0f0);
+        border: 2px solid #bdc3c7; 
+        padding: 18px; 
+        font-size: 22px; 
+        border-radius: 20px; 
+        cursor: pointer; 
+        transition: all 0.2s; 
+        font-family: inherit;
+        font-weight: 600;
+        box-shadow: 
+            0 8px 15px rgba(0, 0, 0, 0.15), 
+            inset 0 4px 5px rgba(255, 255, 255, 0.8), 
+            inset 0 -6px 8px rgba(0, 0, 0, 0.05); 
+        color: #2c3e50;
+        text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+    }
+    .option-btn:hover { transform: scale(1.05); border-color: #3498db; box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 4px 5px rgba(255, 255, 255, 0.8), inset 0 -6px 8px rgba(0, 0, 0, 0.05); }
+    .option-btn:active { transform: scale(0.95); box-shadow: inset 0 0px 0px rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.1); }
+
+    .option-btn.correct { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; border-color: #27ae60; animation: bounceIn 0.5s; box-shadow: inset 0 4px 5px rgba(255, 255, 255, 0.7), inset 0 -6px 8px rgba(0, 0, 0, 0.2); text-shadow: 1px 1px 0 rgba(0,0,0,0.3);}
+    .option-btn.wrong { background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; border-color: #c0392b; animation: shake 0.5s; box-shadow: inset 0 4px 5px rgba(255, 255, 255, 0.7), inset 0 -6px 8px rgba(0, 0, 0, 0.2); text-shadow: 1px 1px 0 rgba(0,0,0,0.3);}
+
+    @keyframes bounceIn { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-15px); } 60% { transform: translateY(-7px); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); } 20%, 40%, 60%, 80% { transform: translateX(5px); } }
+
+    /* 3D-СТИЛЬ ДЛЯ ДЕЙСТВИЙ */
+    .action-btn { 
+        background: linear-gradient(135deg, #f39c12, #ffcc00);
+        color: white; 
+        border: 2px solid #fff; 
+        padding: 15px 30px; 
+        font-size: 20px; 
+        border-radius: 50px; 
+        cursor: pointer; 
+        margin: 15px 5px; 
+        box-shadow: 
+            0 8px 15px rgba(0, 0, 0, 0.3), 
+            inset 0 4px 5px rgba(255, 255, 255, 0.7), 
+            inset 0 -6px 8px rgba(0, 0, 0, 0.2); 
+        transition: all 0.2s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: inherit;
+        font-weight: 700;
+        text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+    }
+    .action-btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.4), inset 0 4px 5px rgba(255, 255, 255, 0.7), inset 0 -6px 8px rgba(0, 0, 0, 0.2); }
+    .action-btn:active { transform: scale(0.95); box-shadow: inset 0 0px 0px rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.1); }
+
+    .audio-btn { 
+        background: linear-gradient(135deg, #9b59b6, #8e44ad); 
+        box-shadow: 
+            0 8px 15px rgba(0, 0, 0, 0.3), 
+            inset 0 4px 5px rgba(255, 255, 255, 0.7), 
+            inset 0 -6px 8px rgba(0, 0, 0, 0.2); 
+    }
+    
+    .mic-btn { 
+        background: linear-gradient(135deg, #e74c3c, #ff3300);
+        border-radius: 50%; 
+        width: 110px; height: 110px; 
+        font-size: 45px; 
+        border: 6px solid #fff; 
+        cursor: pointer; 
+        box-shadow: 
+            0 12px 25px rgba(0, 0, 0, 0.4), 
+            inset 0 6px 8px rgba(255, 255, 255, 0.8), 
+            inset 0 -10px 12px rgba(0, 0, 0, 0.3); 
+        margin: 30px auto; 
+        display: flex; align-items: center; justify-content: center; 
+        animation: pulseMic 2s infinite; 
+        transition: all 0.2s;
+    }
+    .mic-btn:hover { transform: scale(1.1); box-shadow: 0 15px 30px rgba(0,0,0,0.5), inset 0 6px 8px rgba(255, 255, 255, 0.8), inset 0 -10px 12px rgba(0, 0, 0, 0.3); }
+    .mic-btn:active { transform: scale(0.9); box-shadow: inset 0 0px 0px rgba(0,0,0,0.1), 0 3px 5px rgba(0,0,0,0.1); }
+    .mic-btn.recording { background: linear-gradient(135deg, #c0392b, #8e44ad); animation: micRecording 1s infinite alternate; border-color: #ffcc00; }
+    @keyframes pulseMic { 0% { box-shadow: 0 0 15px #e74c3c; } 50% { box-shadow: 0 0 35px #e74c3c; } 100% { box-shadow: 0 0 15px #e74c3c; } }
+    @keyframes micRecording { 0% { transform: scale(1); } 100% { transform: scale(1.15); box-shadow: 0 0 40px #ffcc00; } }
+    
+    .feedback { font-size: 24px; font-weight: 700; margin-top: 20px; min-height: 40px; color: #2c3e50; text-shadow: 1px 1px 0 rgba(255,255,255,0.5);}
+    .next-btn { display: none; background: linear-gradient(135deg, #2ecc71, #ffcc00); margin-top: 30px; }
+    .hidden-translation { opacity: 0; transition: opacity 0.3s; color: #fff; background: rgba(231, 76, 60, 0.9); font-size: 26px; padding: 5px 15px; border-radius: 15px; display: inline-block; font-weight: 600; text-shadow: 1px 1px 0 rgba(0,0,0,0.3);}
+    .hidden-translation.visible { opacity: 1; }
+
+    .confetti { position: absolute; top: -50px; left: 50%; width: 10px; height: 10px; z-index: 50; opacity: 0; pointer-events: none; }
+    .confetti-piece { position: absolute; width: 10px; height: 10px; border-radius: 50%; top: 0; left: 0; transition: transform 1s ease-out, opacity 1s ease-out; }
+
+    /* --- СТИЛИ ДЛЯ ПАНЕЛИ КОНСТРУКТОРА --- */
+    .constructor-toggle {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: #34495e;
+        color: white;
+        border: 2px solid white;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transition: transform 0.3s;
+    }
+    .constructor-toggle:hover { transform: rotate(90deg) scale(1.1); }
+    
+    .constructor-sidebar {
+        position: fixed;
+        top: 0;
+        left: -350px;
+        width: 320px;
+        height: 100vh;
+        background: rgba(44, 62, 80, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+        z-index: 999;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 80px 20px 20px 20px;
+        box-sizing: border-box;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .constructor-sidebar.open { left: 0; }
+    
+    .sidebar-title { font-size: 22px; margin-bottom: 10px; text-align: center; color: #f1c40f;}
+    .sidebar-label { font-size: 14px; margin-top: 15px; margin-bottom: 5px; color: #bdc3c7;}
+    
+    .sidebar-input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        box-sizing: border-box;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 14px;
+    }
+    
+    .sidebar-textarea {
+        width: 100%;
+        height: 200px;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        box-sizing: border-box;
+        font-family: monospace;
+        font-size: 14px;
+        resize: vertical;
+        white-space: pre;
+    }
+    
+    .sidebar-btn {
+        background: #2ecc71;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.2s;
+    }
+    .sidebar-btn:hover { background: #27ae60; }
+    
+    .sidebar-hint { font-size: 12px; color: #95a5a6; margin-top: 5px; line-height: 1.4; }
+
+    /* --- СТИЛЬ ДЛЯ ГАЛОЧКИ --- */
+    .checkbox-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        color: white;
+        background: rgba(0,0,0,0.2);
+        padding: 10px;
+        border-radius: 10px;
+    }
+    .checkbox-container input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+</style>
+</head>
+<body onload="speakInit()"> 
+
+<!-- КНОПКА ОТКРЫТИЯ ПАНЕЛИ КОНСТРУКТОРА -->
+<button class="constructor-toggle" onclick="toggleSidebar()" title="Открыть настройки конструктора">⚙️</button>
+
+<!-- БОКОВАЯ ПАНЕЛЬ КОНСТРУКТОРА -->
+<div class="constructor-sidebar" id="constructorSidebar">
+    <div class="sidebar-title">Конструктор Урока 🛠️</div>
+    
+    <div class="sidebar-label">Ссылка на фон (URL):</div>
+    <input type="text" id="bgInput" class="sidebar-input" placeholder="https://ссылка-на-картинку.jpg">
+    
+    <!-- --- ГАЛОЧКА ДЛЯ 1 ИЛИ 2 ЭМОДЗИ --- -->
+    <div class="sidebar-label">Настройки отображения:</div>
+    <label class="checkbox-container">
+        <input type="checkbox" id="emojiModeToggle">
+        Генерировать 2 эмодзи <br>(Глагол + Предмет)
+    </label>
+
+    <div class="sidebar-label">Список слов:</div>
+    <div class="sidebar-hint">
+        Формат: <b>английский - русский</b><br>
+        <i>Эмодзи подберутся сами! Если хочешь свой, добавь третьим: англ - рус - 🍎</i>
+    </div>
+    <textarea id="phrasesInput" class="sidebar-textarea" spellcheck="false"></textarea>
+    
+    <button class="sidebar-btn" onclick="applySettings()">✨ ПРИМЕНИТЬ И ИГРАТЬ ✨</button>
+</div>
+
+<h1>Daily Routine: Level Up! 🌈</h1>
+<div class="level-selector" id="levelSelector"></div>
+
+<div class="rainbow-border-wrapper">
+    <div class="game-container" id="gameContainer">
+        <div class="confetti" id="confettiPart"></div>
+    </div>
+</div>
+
+<script>
+    // --- ДЕФОЛТНЫЙ СПИСОК ФРАЗ ---
+    let defaultPhrasesText = `in the morning - утром
+in the afternoon - днём
+in the evening - вечером
+at night - ночью
+get up - вставать
+have a shower - принимать душ
+wash my face and hands - умываться
+have breakfast - завтракать
+get dressed - одеваться
+go to school - идти в школу
+have 5-6 lessons at school - посещать 5-6 уроков в школе
+have lunch at school - обедать в школе`;
+
+    let defaultBgUrl = 'https://i.pinimg.com/originals/71/8e/ad/718ead97c3112cb1bf1d9381ee097deb.jpg';
+    let phrases = [];
+
+    const levels = [
+        { id: 1, name: "1. Карточки" },
+        { id: 2, name: "2. Чтение" },
+        { id: 3, name: "3. Вставь глагол" },
+        { id: 4, name: "4. Эмодзи-тест" },
+        { id: 5, name: "5. Переводчик" },
+        { id: 6, name: "6. Аудирование" },
+        { id: 7, name: "7. СКАЖИ САМ! 🎤" }
+    ];
+
+    // --- МЕГА-СЛОВАРЬ ЭМОДЗИ (МАКСИМАЛЬНО РАСШИРЕННАЯ БАЗА) ---
+    const megaEmojiDict = {
+        // Время суток и рутина
+        "🌅": ["morning", "sunrise", "dawn"],
+        "☀️": ["afternoon", "sun", "sunny", "day"],
+        "🌆": ["evening", "sunset"],
+        "🌃": ["night", "dark", "midnight"],
+        "🛏️": ["sleep", "bed", "bedroom", "rest"],
+        "🥱": ["get up", "wake", "tired", "yawn"],
+        "🚿": ["shower", "wash", "bathroom"],
+        "🧼": ["soap", "hands", "wash", "clean"],
+        "🧹": ["clean", "sweep", "tidy", "floor"], 
+        "🛁": ["bath", "tub"],
+        
+        // Еда и Напитки
+        "😋": ["eat", "tasty", "delicious"],
+        "🍽️": ["eat", "dinner", "meal", "supper", "plate", "dish"],
+        "🥞": ["breakfast", "pancakes"],
+        "🥪": ["lunch", "sandwich", "snack"],
+        "🍎": ["apple", "fruit", "food", "hungry"],
+        "🍕": ["pizza"],
+        "🍔": ["burger", "fast food"],
+        "🍟": ["fries", "chips"],
+        "🥗": ["salad", "vegetables"],
+        "🍦": ["ice cream", "sweet", "dessert"],
+        "🍫": ["chocolate", "candy"],
+        "🥣": ["feed", "soup", "porridge"], 
+        "🥤": ["drink", "water", "tea", "juice", "milk", "coke", "lemonade", "coffee", "sweet"],
+        
+        // Школа, учеба
+        "🏫": ["school", "student", "classroom", "college"],
+        "📚": ["lesson", "study", "learn", "library"],
+        "📖": ["read", "book", "story", "text", "words"], 
+        "✍️": ["write", "pen", "pencil", "homework", "test", "draw", "exam", "picture", "copy"], 
+        "🥇": ["win", "first", "olympiad", "champion", "prize", "best", "competition", "winner"],
+        "🧠": ["think", "smart", "clever", "idea", "understand"],
+
+        // Одежда
+        "👕": ["dress", "wear", "clothes", "shirt", "t-shirt"],
+        "🧥": ["jacket", "coat", "warm"], 
+        "👖": ["pants", "jeans", "trousers"],
+        "👟": ["shoes", "sneakers", "boots"],
+        "👗": ["skirt", "dress"],
+        
+        // Природа и Погода
+        "🏠": ["home", "house", "live", "building", "room"],
+        "🌳": ["tree", "nature", "wood"],
+        "🌲": ["pine", "forest"], 
+        "🌱": ["plant", "seed", "grow", "garden", "flower"], 
+        "❄️": ["winter", "cold", "snow", "ice"],
+        "🌧️": ["rain", "wet", "umbrella", "autumn", "fall"],
+        "💨": ["wind", "blow", "kite"],
+        "☁️": ["cloud", "cloudy"],
+        "🌩️": ["storm", "thunder", "lightning"],
+        "⛄": ["snowman"],
+
+        // Части тела
+        "👀": ["watch", "look", "see", "eyes"],
+        "👂": ["hear", "listen", "ears"],
+        "👃": ["smell", "nose"],
+        "👄": ["mouth", "lips", "speak"],
+        "🦵": ["leg", "legs", "knee"],
+        "🖐️": ["hand", "hands", "fingers", "touch"],
+
+        // Действия и Хобби
+        "🏃": ["run", "jog", "fast", "hurry"],
+        "🚶": ["go", "walk", "step"],
+        "🏊": ["swim", "pool", "water", "sea"],
+        "⚽": ["football", "soccer", "ball", "sport"],
+        "🎮": ["play", "game", "games", "toy", "console"],
+        "🎤": ["sing", "karaoke", "voice", "speak", "song"],
+        "🎬": ["movie", "cinema", "film", "video"], 
+        "📺": ["tv", "watch", "television"],
+        "📸": ["photo", "camera", "picture", "take"],
+        "🎸": ["guitar", "music", "band", "listen"],
+        "🎨": ["paint", "art", "draw", "color", "colour"],
+        "💃": ["dance", "party"],
+
+        // Профессии
+        "👨‍⚕️": ["doctor", "nurse", "hospital", "sick"],
+        "👮": ["police", "officer", "guard"],
+        "🧑‍🍳": ["cook", "chef", "restaurant"],
+        "👨‍🚒": ["firefighter", "fire"],
+        "🧑‍🌾": ["farmer", "farm"],
+
+        // Домашние дела
+        "🧺": ["wash clothes", "laundry", "basket"],
+        "🧽": ["wash dishes", "sponge", "clean"],
+        "🗑️": ["trash", "rubbish", "garbage", "bin"],
+
+        // Технологии и Предметы
+        "💻": ["computer", "laptop", "internet", "type"],
+        "📱": ["phone", "call", "mobile", "message"],
+        "💸": ["money", "buy", "pay", "cash"],
+        "🛍️": ["shop", "buy", "shopping", "store"],
+
+        // Животные
+        "🐱": ["cat", "kitten"],
+        "🐾": ["pet", "paw", "animal"],
+        "🐶": ["dog", "puppy"],
+        "🐻": ["bear", "wild"],
+        "🦁": ["lion", "tiger", "safari"],
+        "🐘": ["elephant", "zoo"],
+        "🐦": ["bird", "fly"],
+        "🐠": ["fish", "aquarium"],
+        "🐎": ["horse", "ride"],
+        "🚴": ["ride", "cycle", "bike", "bicycle"], 
+
+        // Транспорт
+        "🚗": ["car", "drive", "transport"],
+        "🚌": ["bus", "coach"],
+        "🚂": ["train", "travel"],
+        "✈️": ["plane", "airport", "fly"],
+
+        // Люди и эмоции
+        "👫": ["friend", "friends", "people", "meet", "together", "family", "brother", "sister"],
+        "😃": ["happy", "smile", "good", "great", "funny", "fun", "joy", "laugh"],
+        "😢": ["sad", "cry", "unhappy"],
+        "😡": ["angry", "mad"],
+        "❤️": ["love", "like", "favorite", "favourite"],
+        
+        // Игры, фантастика и создание 
+        "🤖": ["robot", "bot", "ai"], 
+        "🛠️": ["make", "do", "build", "create", "fix"], 
+        "👽": ["alien", "monster", "zombie", "boss", "enemy", "attack"],
+        "🚀": ["space", "ship", "rocket", "galaxy", "stars"],
+        "⚙️": ["machine", "engine", "metal", "part", "work", "tool"]
+    };
+
+    // --- ОБНОВЛЕННАЯ ФУНКЦИЯ ПОДБОРА 1 ИЛИ 2 ЭМОДЗИ ---
+    function autoSuggestEmoji(englishText, usedEmojis, useTwoEmojis) {
+        const cleanText = englishText.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+        const normalWords = cleanText.split(' ');
+        const reverseWords = [...normalWords].reverse();
+
+        // Вспомогательная функция для поиска всех подходящих эмодзи для массива слов
+        function getCandidates(wordArray) {
+            let found = [];
+            for (const word of wordArray) {
+                for (const [emoji, keywords] of Object.entries(megaEmojiDict)) {
+                    if (keywords.includes(word)) found.push(emoji);
+                }
+            }
+            for (const word of wordArray) {
+                if (word.length > 3) {
+                    for (const [emoji, keywords] of Object.entries(megaEmojiDict)) {
+                        for (const keyword of keywords) {
+                            if (word.includes(keyword) || keyword.includes(word)) found.push(emoji);
+                        }
+                    }
+                }
+            }
+            return [...new Set(found)];
+        }
+
+        // РЕЖИМ 2: Глагол (1-е слово) + Предмет (с конца)
+        if (useTwoEmojis && normalWords.length > 1) {
+            const verbCandidates = getCandidates([normalWords[0]]);
+            let verbEmoji = verbCandidates.find(e => !usedEmojis.has(e)) || (verbCandidates.length > 0 ? verbCandidates[0] : '');
+            
+            if (verbEmoji) usedEmojis.add(verbEmoji); // Временно резервируем, чтобы предмет не повторился
+
+            const nounCandidates = getCandidates(reverseWords.slice(0, -1)); // Ищем по всем остальным словам
+            let nounEmoji = nounCandidates.find(e => !usedEmojis.has(e) && e !== verbEmoji) || 
+                            (nounCandidates.length > 0 ? nounCandidates.find(e => e !== verbEmoji) || '' : '');
+            
+            if (nounEmoji) usedEmojis.add(nounEmoji);
+
+            let combined = [verbEmoji, nounEmoji].filter(e => e).join(' ');
+            return combined || '🌟';
+        } 
+        // РЕЖИМ 1: Классический (Ищем с конца главное существительное)
+        else {
+            const candidates = getCandidates(reverseWords);
+            let chosen = candidates.find(e => !usedEmojis.has(e)) || (candidates.length > 0 ? candidates[0] : '🌟');
+            usedEmojis.add(chosen);
+            return chosen;
+        }
+    }
+
+    // --- ЛОГИКА КОНСТРУКТОРА ---
+    function toggleSidebar() {
+        document.getElementById('constructorSidebar').classList.toggle('open');
+    }
+
+    function parsePhrasesFromText(text) {
+        const lines = text.split('\n');
+        let parsed = [];
+        let usedEmojis = new Set();
+        const useTwoEmojis = document.getElementById('emojiModeToggle').checked; // Проверяем галочку!
+
+        lines.forEach(line => {
+            if (line.trim() === '') return;
+            const parts = line.split('-').map(p => p.trim());
+            if (parts.length >= 2) {
+                let finalEmoji = parts[2];
+                // Если нет кастомного, просим подобрать алгоритм с учетом режима (1 или 2)
+                if (!finalEmoji) {
+                    finalEmoji = autoSuggestEmoji(parts[0], usedEmojis, useTwoEmojis);
+                } else {
+                    // Если пользователь сам вписал эмодзи, добавим их в "занятые" (по одному знаку)
+                    Array.from(finalEmoji).forEach(e => usedEmojis.add(e)); 
+                }
+                
+                parsed.push({
+                    en: parts[0],
+                    ru: parts[1],
+                    emoji: finalEmoji, 
+                    verb: parts[0].split(' ')[0]
+                });
+            }
+        });
+        return parsed;
+    }
+
+    function applySettings() {
+        const bgUrl = document.getElementById('bgInput').value.trim();
+        const text = document.getElementById('phrasesInput').value;
+        const useTwoEmojis = document.getElementById('emojiModeToggle').checked;
+        
+        if (bgUrl) {
+            document.body.style.backgroundImage = `url('${bgUrl}')`;
+            localStorage.setItem('savedBg', bgUrl);
+        }
+        
+        const newPhrases = parsePhrasesFromText(text);
+        if (newPhrases.length > 0) {
+            phrases = newPhrases;
+            localStorage.setItem('savedPhrases', text);
+            localStorage.setItem('savedEmojiMode', useTwoEmojis); // Сохраняем состояние галочки!
+            loadLevel(currentLevel); 
+            toggleSidebar(); 
+        } else {
+            alert("Пожалуйста, добавь хотя бы одно слово в формате: английский - русский");
+        }
+    }
+
+    function loadSavedSettings() {
+        const savedBg = localStorage.getItem('savedBg') || defaultBgUrl;
+        const savedText = localStorage.getItem('savedPhrases') || defaultPhrasesText;
+        const savedEmojiMode = localStorage.getItem('savedEmojiMode') === 'true'; // Загружаем состояние галочки!
+        
+        document.getElementById('bgInput').value = savedBg;
+        document.getElementById('phrasesInput').value = savedText;
+        document.getElementById('emojiModeToggle').checked = savedEmojiMode;
+        
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        phrases = parsePhrasesFromText(savedText);
+    }
+
+    // --- НАСТРОЙКИ ГОЛОСА И СИНТЕЗА ---
+    let preferredVoice = null;
+    function setBestVoice() {
+        let voices = window.speechSynthesis.getVoices();
+        if (voices.length === 0) return;
+        preferredVoice = voices.find(v => v.name.includes('Google UK English Female')) ||
+                         voices.find(v => v.name.includes('Serena')) || 
+                         voices.find(v => v.lang === 'en-GB' && v.name.includes('Female')) ||
+                         voices.find(v => v.lang === 'en-GB');
+    }
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = setBestVoice;
+    }
+
+    let currentLevel = 1;
+    let currentItemIndex = 0;
+    let currentPhrases = [];
+    let recognition = null;
+    let expectedTextGlobal = "";
+
+    function init() {
+        loadSavedSettings(); 
+
+        const selector = document.getElementById('levelSelector');
+        levels.forEach(lvl => {
+            const btn = document.createElement('button');
+            btn.className = `lvl-btn ${lvl.id === currentLevel ? 'active' : ''}`;
+            btn.textContent = lvl.name;
+            btn.onclick = () => loadLevel(lvl.id);
+            selector.appendChild(btn);
+        });
+        
+        if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-GB';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = function() {
+                document.getElementById('micBtn').classList.add('recording');
+                document.getElementById('feedbackMsg').style.color = '#3498db';
+                document.getElementById('feedbackMsg').textContent = 'Слушаю...';
+            };
+
+            recognition.onresult = function(event) {
+                const speechResult = event.results[0][0].transcript.toLowerCase();
+                document.getElementById('micBtn').classList.remove('recording');
+                
+                const normalizedResult = speechResult.replace(/[^a-z]/g, "");
+                const normalizedExpected = expectedTextGlobal.toLowerCase().replace(/[^a-z]/g, "");
+                
+                if (normalizedResult === normalizedExpected) {
+                    document.getElementById('feedbackMsg').style.color = '#2ecc71';
+                    document.getElementById('feedbackMsg').textContent = `Идеально! 🎉🏆`;
+                    triggerConfetti(); 
+                    document.getElementById('nextBtn').style.display = 'inline-block';
+                } else {
+                    document.getElementById('feedbackMsg').style.color = '#e67e22';
+                    document.getElementById('feedbackMsg').innerHTML = `Услышал: "${speechResult}".<br>Надо: "${expectedTextGlobal}"`;
+                }
+            };
+
+            recognition.onspeechend = function() { recognition.stop(); document.getElementById('micBtn').classList.remove('recording'); };
+            recognition.onerror = function() { document.getElementById('micBtn').classList.remove('recording'); document.getElementById('feedbackMsg').style.color = '#e74c3c'; document.getElementById('feedbackMsg').textContent = 'Не удалось услышать :('; };
+        }
+
+        for(let i=0; i<30; i++) {
+            const part = document.createElement('div');
+            part.className = 'confetti-piece';
+            part.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+            document.getElementById('confettiPart').appendChild(part);
+        }
+
+        loadLevel(1);
+    }
+
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    function speak(text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-GB';
+        utterance.rate = 1.05; 
+        utterance.pitch = 1.4; 
+        
+        if (!preferredVoice) setBestVoice();
+        if (preferredVoice) utterance.voice = preferredVoice;
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function speakInit() {
+        speak("Daily Routine: Level Up! Let's play!");
+        init();
+    }
+
+    function loadLevel(levelId) {
+        currentLevel = levelId;
+        currentItemIndex = 0;
+        
+        if (levelId === 5 || levelId === 6 || levelId === 7) {
+            currentPhrases = shuffle([...phrases]);
+        } else {
+            currentPhrases = [...phrases];
+        }
+        
+        document.querySelectorAll('.lvl-btn').forEach((btn, index) => {
+            btn.className = `lvl-btn ${index + 1 === currentLevel ? 'active' : ''}`;
+        });
+
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const container = document.getElementById('gameContainer');
+        const item = currentPhrases[currentItemIndex];
+        
+        const optionsGrid = container.querySelector('.options-grid');
+        if(optionsGrid) optionsGrid.remove();
+        const existingQuestion = container.querySelector('#questionBlock');
+        if(existingQuestion) existingQuestion.remove();
+
+        let options = [];
+        if (currentLevel >= 2 && currentLevel <= 6) {
+            options = generateOptions(item, currentLevel);
+        }
+
+        let html = '';
+        const questionBlock = document.createElement('div');
+        questionBlock.id = 'questionBlock';
+
+        switch(currentLevel) {
+            case 1:
+                html = `
+                    <div class="question-title">Учим слова (${currentItemIndex + 1}/${phrases.length})</div>
+                    <div><span class="emoji-large">${item.emoji}</span></div>
+                    <div class="main-text">${item.en}</div>
+                    <div><div class="hidden-translation" id="transText">${item.ru}</div></div>
+                    <div>
+                        <button class="action-btn audio-btn" onclick="speak('${item.en.replace(/[^a-zA-Z ]/g, "")}')">🔊 Слушать</button>
+                        <button class="action-btn" onclick="document.getElementById('transText').classList.toggle('visible')">👀 Перевод</button>
+                    </div>
+                    <button class="action-btn next-btn" style="display:inline-block;" onclick="nextQuestion()">Дальше ➡️</button>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+
+            case 2:
+                html = `
+                    <div class="question-title">Как это переводится? (${currentItemIndex + 1}/${phrases.length})</div>
+                    <div class="main-text">${item.en}</div>
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <div class="feedback" id="feedbackMsg"></div>
+                    <button class="action-btn next-btn" id="nextBtn" onclick="nextQuestion()">Дальше ➡️</button>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+
+            case 3:
+                let textWithoutVerb = item.en.replace(item.verb, "___");
+                html = `
+                    <div class="question-title">Выбери слово действия (${currentItemIndex + 1}/${phrases.length})</div>
+                    <div><span class="emoji-large">${item.emoji}</span></div>
+                    <div class="main-text">${textWithoutVerb}</div>
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <div class="feedback" id="feedbackMsg"></div>
+                    <button class="action-btn next-btn" id="nextBtn" onclick="nextQuestion()">Дальше ➡️</button>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+
+            case 4:
+                html = `
+                    <div class="question-title">Подбери фразу к картинке (${currentItemIndex + 1}/${phrases.length})</div>
+                    <div><span class="emoji-large" style="font-size: 130px;">${item.emoji}</span></div>
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <div class="feedback" id="feedbackMsg"></div>
+                    <button class="action-btn next-btn" id="nextBtn" onclick="nextQuestion()">Дальше ➡️</button>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+
+            case 5:
+                html = `
+                    <div class="question-title">Как сказать по-английски? (${currentItemIndex + 1}/${phrases.length})</div>
+                    <div class="main-text">${item.ru}</div>
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <div class="feedback" id="feedbackMsg"></div>
+                    <button class="action-btn next-btn" id="nextBtn" onclick="nextQuestion()">Дальше ➡️</button>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+
+            case 6:
+                html = `
+                    <div class="question-title">Послушай и выбери перевод (${currentItemIndex + 1}/${phrases.length})</div>
+                    <button class="action-btn audio-btn" style="padding: 25px; font-size: 28px;" onclick="speak('${item.en.replace(/[^a-zA-Z ]/g, "")}')">🔊 Послушать фразу</button>
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <div class="feedback" id="feedbackMsg"></div>
+                    <button class="action-btn next-btn" id="nextBtn" onclick="nextQuestion()">Дальше ➡️</button>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+
+            case 7:
+                html = `
+                    <div class="question-title">Скажи в микрофон! (${currentItemIndex + 1}/${phrases.length})</div>
+                    <div class="main-text">${item.ru}</div>
+                    <div style="color: #7f8c8d; font-size: 16px; margin-bottom: 15px; font-weight: bold;">(Нажми на микрофон и произнеси по-английски)</div>
+                    <button class="mic-btn" id="micBtn" onclick="startDictation('${item.en}')">🎤</button>
+                    <div class="feedback" id="feedbackMsg" style="min-height: 80px;"></div>
+                    <div>
+                        <button class="action-btn audio-btn" style="background:#bdc3c7; border-color:#bdc3c7;" onclick="showHint('${item.en}')">👀 Подсказка</button>
+                        <button class="action-btn next-btn" id="nextBtn" onclick="nextQuestion()">Дальше ➡️</button>
+                    </div>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+        }
+
+        container.appendChild(questionBlock);
+        
+        if (optionsGrid || (currentLevel >= 2 && currentLevel <= 6)) {
+             const newGrid = container.querySelector('#optionsGrid');
+             if(newGrid) renderOptions(options, (levelId => {
+                 if(levelId === 2 || levelId === 6) return item.ru;
+                 if(levelId === 3) return item.verb;
+                 return item.en;
+             })(currentLevel), newGrid);
+        }
+
+        if(currentLevel === 6) speak(item.en.replace(/[^a-zA-Z ]/g, ""));
+    }
+
+    function generateOptions(correctItem, level) {
+        let pool = [...phrases].filter(p => p.en !== correctItem.en && p.ru !== correctItem.ru);
+        pool = shuffle(pool);
+        let options = [];
+        
+        if (level === 2 || level === 6) { 
+            options = [correctItem.ru, pool[0].ru, pool[1].ru];
+        } else if (level === 3) { 
+            let verbs = [...new Set(phrases.map(p => p.verb))].filter(v => v !== correctItem.verb);
+            verbs = shuffle(verbs);
+            options = [correctItem.verb, verbs[0], verbs[1]];
+        } else if (level === 4 || level === 5) { 
+            options = [correctItem.en, pool[0].en, pool[1].en];
+        }
+        return shuffle(options);
+    }
+
+    function renderOptions(options, correctAnswer, gridElement) {
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(btn, opt, correctAnswer);
+            gridElement.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(btn, selected, correct) {
+        document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+        const feedback = document.getElementById('feedbackMsg');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if (selected === correct) {
+            btn.classList.add('correct');
+            feedback.style.color = '#2ecc71';
+            feedback.textContent = 'Правильно! Молодец! 🎉';
+            triggerConfetti(); 
+
+            if (currentLevel === 2 || currentLevel === 4) {
+                speak(currentPhrases[currentItemIndex].en.replace(/[^a-zA-Z ]/g, ""));
+            }
+
+        } else {
+            btn.classList.add('wrong');
+            feedback.style.color = '#e74c3c';
+            feedback.textContent = 'Ой, ошибка! Правильно: ' + correct;
+            document.querySelectorAll('.option-btn').forEach(b => {
+                if(b.textContent === correct) b.classList.add('correct');
+            });
+        }
+        nextBtn.style.display = 'inline-block';
+    }
+
+    function triggerConfetti() {
+        const confetti = document.getElementById('confettiPart');
+        confetti.style.opacity = 1;
+        confetti.style.transform = 'translate(-50%, -100px) scale(1.5)';
+        
+        const pieces = confetti.querySelectorAll('.confetti-piece');
+        pieces.forEach(piece => {
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 50 + Math.random() * 50;
+            const x = Math.cos(angle) * velocity;
+            const y = Math.sin(angle) * velocity - 30; 
+
+            piece.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random()*360}deg)`;
+            piece.style.opacity = 0; 
+            piece.style.transition = 'transform 1s ease-out, opacity 1s ease-out';
+        });
+
+        setTimeout(() => {
+            confetti.style.opacity = 0;
+            confetti.style.transform = 'translate(-50%, -50px) scale(1)';
+            pieces.forEach(piece => {
+                piece.style.transform = 'translate(0,0) rotate(0)';
+                piece.style.opacity = 1;
+                piece.style.transition = 'none'; 
+            });
+        }, 1000);
+    }
+
+    function startDictation(correctText) {
+        if (!recognition) {
+            alert("Ваш браузер не поддерживает голосовой ввод. Пожалуйста, используйте Google Chrome.");
+            return;
+        }
+        expectedTextGlobal = correctText;
+        recognition.start();
+    }
+
+    function showHint(text) {
+        document.getElementById('feedbackMsg').style.color = '#2c3e50';
+        document.getElementById('feedbackMsg').textContent = 'Подсказка: ' + text;
+        speak(text.replace(/[^a-zA-Z ]/g, ""));
+        document.getElementById('nextBtn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+        currentItemIndex++;
+        if (currentItemIndex < currentPhrases.length) {
+            renderCurrentQuestion();
+        } else {
+            const finalSpeech = new SpeechSynthesisUtterance("Good job! Level complete! You are a super star!");
+            finalSpeech.lang = 'en-GB';
+            finalSpeech.rate = 1.05; 
+            finalSpeech.pitch = 1.4;
+            
+            if (preferredVoice) finalSpeech.voice = preferredVoice;
+
+            window.speechSynthesis.speak(finalSpeech);
+            triggerConfetti(); 
+
+            document.getElementById('gameContainer').innerHTML = `
+                <div class="confetti" id="confettiPart"></div> 
+                <div id="questionBlock">
+                    <div><span class="emoji-large" style="font-size: 140px;">🏆🌈⭐</span></div>
+                    <div class="main-text" style="color:#2ecc71;">Уровень пройден!</div>
+                    <div class="main-text" style="font-size: 28px; color:#4a148c;">Ты просто супер-звезда!</div>
+                    <p style="font-size: 20px; font-weight:bold; color:#2c3e50;">Выбирай следующий уровень в меню сверху.</p>
+                </div>
+            `;
+            for(let i=0; i<30; i++) {
+                const part = document.createElement('div');
+                part.className = 'confetti-piece';
+                part.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+                document.getElementById('confettiPart').appendChild(part);
+            }
+        }
+    }
+
+</script>
+</body>
+</html>
