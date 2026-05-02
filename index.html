@@ -362,7 +362,8 @@ have lunch at school - обедать в школе`;
         { id: 4, name: "4. Эмодзи-тест" },
         { id: 5, name: "5. Переводчик" },
         { id: 6, name: "6. Аудирование" },
-        { id: 7, name: "7. СКАЖИ САМ! 🎤" }
+        { id: 7, name: "7. Переведи сам" },
+        { id: 8, name: "8. СКАЖИ САМ! 🎤" }
     ];
 
     // --- МЕГА-СЛОВАРЬ ЭМОДЗИ (МАКСИМАЛЬНО РАСШИРЕННАЯ БАЗА) ---
@@ -558,7 +559,11 @@ have lunch at school - обедать в школе`;
 
         lines.forEach(line => {
             if (line.trim() === '') return;
-            const parts = line.split('-').map(p => p.trim());
+            
+            // ИСПРАВЛЕНИЕ: Разбиваем строго по дефису, который окружен пробелами (" - "), 
+            // чтобы числа вроде 5-6 не разбивались.
+            const parts = line.split(/\s+-\s+/).map(p => p.trim());
+            
             if (parts.length >= 2) {
                 let finalEmoji = parts[2];
                 // Если нет кастомного, просим подобрать алгоритм с учетом режима (1 или 2)
@@ -569,9 +574,13 @@ have lunch at school - обедать в школе`;
                     Array.from(finalEmoji).forEach(e => usedEmojis.add(e)); 
                 }
                 
+                // --- НОВОЕ (ИСПРАВЛЕННОЕ): Очистка перевода от случайно скопированных английских слов и цифр ---
+                // Добавил 0-9, чтобы отрезались и цифры вроде school2
+                let cleanRu = parts[1].replace(/[-+a-zA-Z0-9\s]+$/, '').trim();
+
                 parsed.push({
                     en: parts[0],
-                    ru: parts[1],
+                    ru: cleanRu,
                     emoji: finalEmoji, 
                     verb: parts[0].split(' ')[0]
                 });
@@ -723,7 +732,8 @@ have lunch at school - обедать в школе`;
         currentLevel = levelId;
         currentItemIndex = 0;
         
-        if (levelId === 5 || levelId === 6 || levelId === 7) {
+        // Перемешиваем вопросы для уровней с 5 по 8
+        if (levelId >= 5) {
             currentPhrases = shuffle([...phrases]);
         } else {
             currentPhrases = [...phrases];
@@ -828,6 +838,20 @@ have lunch at school - обедать в школе`;
                 break;
 
             case 7:
+                html = `
+                    <div class="question-title">Переведи фразу на русский (${currentItemIndex + 1}/${phrases.length})</div>
+                    <div><span class="emoji-large">${item.emoji}</span></div>
+                    <div class="main-text">${item.en}</div>
+                    <div><div class="hidden-translation" id="transText">${item.ru}</div></div>
+                    <div style="margin-top: 25px;">
+                        <button class="action-btn audio-btn" onclick="document.getElementById('transText').classList.add('visible'); speak('${item.en.replace(/[^a-zA-Z ]/g, "")}')">👀 Подсказка</button>
+                    </div>
+                    <button class="action-btn next-btn" style="display:inline-block; margin-top: 20px;" onclick="nextQuestion()">Дальше ➡️</button>
+                `;
+                questionBlock.innerHTML = html;
+                break;
+
+            case 8:
                 html = `
                     <div class="question-title">Скажи в микрофон! (${currentItemIndex + 1}/${phrases.length})</div>
                     <div class="main-text">${item.ru}</div>
